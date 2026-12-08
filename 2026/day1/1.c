@@ -12,14 +12,14 @@
 #define RANKING_ENTRY_LEN RANKING_ENTRY_ID_FREQ + 1
 #define RANKING_INIT_VAL -1
 
-void print_usage();
+void print_usage(const char*);
 void reevaluate_ranking(int[][RANKING_ENTRY_LEN], int, int);
 void print_ranking(int[][RANKING_ENTRY_LEN]);
 void init_ranking(int[][RANKING_ENTRY_LEN]);
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        print_usage();
+        print_usage(argv[0]);
         return 1;
     }
 
@@ -112,8 +112,8 @@ void reevaluate_ranking(int ranking[][RANKING_ENTRY_LEN], int id, int id_freq) {
     }
 }
 
-void print_usage() {
-    printf("usage: day1 <path_to_input_file> [day1_1|day1_2]\n");
+void print_usage(const char* program_name) {
+    printf("usage: %s <path_to_input_file>\n", program_name);
 }
 
 
