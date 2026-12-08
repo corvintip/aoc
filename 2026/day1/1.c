@@ -40,6 +40,7 @@ int main(int argc, char** argv) {
     size_t buf_idx = 0;
     size_t n_read = 0;
 
+    // TODO: I can do better reads here...
     while ((n_read = fread(buf + buf_idx, 1, 1, f)) == 1) { 
         if (buf[buf_idx++] != '\n')
             continue;
