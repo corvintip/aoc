@@ -1,0 +1,19 @@
+CC = gcc
+CFLAGS = -Wall -Wextra
+OUT = bin
+
+.PHONY = all clean 2026 2026/day1
+
+all: 2026
+
+clean:
+	rm -rf $(OUT)
+
+2026: 2026/day1
+
+2026/day1: $(OUT)/2026/day1/1 $(OUT)/2026/day1/2
+
+$(OUT)/2026/day1/%: 2026/day1/%.c
+	mkdir -p $(@D)
+	$(CC) $(CFLAGS) -o $@ $<
+
